@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your Song — One World Playlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --surface3: #22222e;
+      --border: rgba(255,255,255,0.07);
+      --border-active: rgba(255,255,255,0.18);
+      --text: #f0effe;
+      --text-muted: rgba(240,239,254,0.45);
+      --text-dim: rgba(240,239,254,0.25);
+      --accent: #a78bfa;
+      --accent-glow: rgba(167,139,250,0.15);
+      --accent-bright: #c4b5fd;
+      --green: #34d399;
+      --green-dim: rgba(52,211,153,0.12);
+      --red: #f87171;
+      --red-dim: rgba(248,113,113,0.1);
+      --yellow: #fbbf24;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --radius-lg: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background atmosphere */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-dot 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    /* Main layout */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 100px 1.5rem 80px;
+    }
+
+    /* Page header */
+    .page-header {
+      margin-bottom: 2.5rem;
+      animation: fade-up 0.6s ease both;
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-title span { color: var(--accent); }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      animation: fade-up 0.6s 0.1s ease both;
+    }
+
+    /* Step indicator */
+    .steps {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 1rem 0;
+      margin-right: 1.5rem;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+      letter-spacing: 0.02em;
+    }
+
+    .step.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .step.done {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    .step-num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--surface3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .step.active .step-num { background: var(--accent); color: var(--bg); }
+    .step.done .step-num { background: var(--green); color: var(--bg); }
+
+    /* Form sections */
+    .form-section { padding: 1.75rem 1.5rem; }
+    .form-section + .form-section { border-top: 1px solid var(--border); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Fields */
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder { color: var(--text-dim); }
+
+    input:focus, select:focus {
+      border-color: var(--border-active);
+      background: var(--surface3);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    input.valid { border-color: rgba(52,211,153,0.4); }
+    input.invalid { border-color: rgba(248,113,113,0.4); }
+
+    select { cursor: pointer; }
+    select option { background: var(--surface2); }
+
+    /* YouTube link input — special */
+    .yt-input-wrap {
+      position: relative;
+    }
+
+    .yt-input-wrap input {
+      padding-right: 3rem;
+      font-size: 13px;
+      font-family: var(--font-body);
+    }
+
+    .yt-input-status {
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .yt-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .yt-spinner.active { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Preview card */
+    .preview-card {
+      margin-top: 1rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: none;
+      animation: fade-up 0.3s ease both;
+    }
+
+    .preview-card.visible { display: flex; }
+
+    .preview-thumb {
+      width: 90px;
+      height: 68px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 24px;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-info {
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .preview-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-channel {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green);
+      background: var(--green-dim);
+      padding: 2px 8px;
+      border-radius: 99px;
+      width: fit-content;
+    }
+
+    /* Error message */
+    .field-error {
+      font-size: 12px;
+      color: var(--red);
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    /* Already submitted banner */
+    .already-submitted {
+      display: none;
+      margin: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(167,139,250,0.07);
+      border: 1px solid rgba(167,139,250,0.2);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--accent-bright);
+      line-height: 1.5;
+    }
+
+    .already-submitted.visible { display: block; }
+
+    /* Submit button */
+    .form-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.75rem;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(167,139,250,0.3);
+    }
+
+    .btn-submit:active:not(:disabled) { transform: translateY(0); }
+
+    .btn-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-submit svg { flex-shrink: 0; }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      animation: fade-up 0.5s ease both;
+    }
+
+    .success-state.visible { display: flex; }
+
+    .success-ring {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--green-dim);
+      border: 1px solid rgba(52,211,153,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 28px;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 320px;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .success-song {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      font-size: 14px;
+      color: var(--accent-bright);
+      font-weight: 500;
+      margin-bottom: 2rem;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .btn-playlist {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(167,139,250,0.3);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-playlist:hover {
+      background: var(--accent-glow);
+      border-color: rgba(167,139,250,0.5);
+    }
+
+    /* Counter */
+    .counter-strip {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      animation: fade-up 0.6s 0.2s ease both;
+    }
+
+    .counter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .counter-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .counter-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .counter-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .field-row { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: stretch; }
+      .btn-submit { justify-content: center; }
+      .steps { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      One World Playlist
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="submit.html" class="active">Submit</a>
+      <a href="playlist.html">Listen</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="page-eyebrow">Your contribution</div>
+      <h1 class="page-title">Add your song to the<br><span>world's playlist</span></h1>
+      <p class="page-subtitle">One person, one song. Paste a YouTube link and your track joins a single playlist built by people from every corner of the world.</p>
+    </div>
+
+    <div class="form-card" id="formCard">
+
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step active" id="step1"><div class="step-num">1</div> Your song</div>
+        <div class="step" id="step2"><div class="step-num">2</div> About you</div>
+        <div class="step" id="step3"><div class="step-num">3</div> Done</div>
+      </div>
+
+      <!-- Already submitted notice -->
+      <div class="already-submitted" id="alreadySubmitted">
+        You've already submitted a song from this device. The playlist only allows one entry per person — that's what makes it special.
+      </div>
+
+      <!-- Form -->
+      <form id="submitForm" novalidate>
+
+        <!-- Song section -->
+        <div class="form-section">
+          <div class="section-title">Song</div>
+
+          <div class="field">
+            <label for="ytLink">YouTube link</label>
+            <div class="yt-input-wrap">
+              <input
+                type="url"
+                id="ytLink"
+                name="ytLink"
+                placeholder="https://www.youtube.com/watch?v=..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <div class="yt-input-status">
+                <div class="yt-spinner" id="ytSpinner"></div>
+                <span id="ytStatusIcon"></span>
+              </div>
+            </div>
+            <div class="field-error" id="ytError">Please enter a valid YouTube link</div>
+
+            <!-- Preview card -->
+            <div class="preview-card" id="previewCard">
+              <div class="preview-thumb" id="previewThumb">♪</div>
+              <div class="preview-info">
+                <div class="preview-title" id="previewTitle">—</div>
+                <div class="preview-channel" id="previewChannel">—</div>
+                <div class="preview-badge">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 5l1 1 2-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified on YouTube
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About you section -->
+        <div class="form-section">
+          <div class="section-title">About you</div>
+
+          <div class="field field-row">
+            <div>
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Arun" maxlength="40">
+            </div>
+            <div>
+              <label for="country">Country</label>
+              <select id="country" name="country">
+                <option value="" disabled selected>Select country…</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">A note (optional)</label>
+            <input type="text" id="note" name="note" placeholder="Why this song? (max 80 chars)" maxlength="80">
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="form-footer">
+          <p class="footer-note">One entry per person.<br>Your song will appear live in the playlist.</p>
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Add to playlist
+          </button>
+        </div>
+      </form>
+
+      <!-- Success state (hidden until submission) -->
+      <div class="success-state" id="successState">
+        <div class="success-ring">♪</div>
+        <h2 class="success-title">You're on the playlist</h2>
+        <p class="success-sub">Your song has been added to the world's playlist. Someone on the other side of the planet might be listening next.</p>
+        <div class="success-song" id="successSongName">—</div>
+        <a href="playlist.html" class="btn-playlist">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 4h8M3 7h8M3 10h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Open the playlist
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Live counter strip -->
+    <div class="counter-strip">
+      <div class="counter-item">
+        <div class="counter-value" id="totalSongs">—</div>
+        <div class="counter-label">Songs submitted</div>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <div class="counter-value" id="totalCountries">—</div>
+        <div class="counter-label">Countries</div>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <div class="counter-value" id="latestSong">—</div>
+        <div class="counter-label">Most recent</div>
+      </div>
+    </div>
+  </main>
+
+  
+  <script>
+    
+    const YT_API_KEY = 'AIzaSyDShCOXLJ-bbCl2_VJygCLPgyicZLtb0PY';
+
+    const FIREBASE_CONFIG = {
+
+    apiKey: "AIzaSyCzFZL6sW25tSJ6Jp5ee79uF4xf9J1KnHI",
+
+    authDomain: "onesongplaylist.firebaseapp.com",
+
+    databaseURL: "https://onesongplaylist-default-rtdb.firebaseio.com",
+
+    projectId: "onesongplaylist",
+
+    storageBucket: "onesongplaylist.firebasestorage.app",
+
+    messagingSenderId: "514521593321",
+
+    appId: "1:514521593321:web:1003ab5f6c61c38f76c778"
+
+  };
+
+
+    // ---- Countries list ----
+    const COUNTRIES = [
+      "Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia","Australia",
+      "Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Belarus","Belgium","Belize",
+      "Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei",
+      "Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde",
+      "Central African Republic","Chad","Chile","China","Colombia","Comoros","Costa Rica",
+      "Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominican Republic",
+      "DR Congo","Ecuador","Egypt","El Salvador","Eritrea","Estonia","Eswatini","Ethiopia",
+      "Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece",
+      "Guatemala","Guinea","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran",
+      "Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya",
+      "Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya",
+      "Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta",
+      "Mauritania","Mauritius","Mexico","Moldova","Mongolia","Montenegro","Morocco",
+      "Mozambique","Myanmar","Namibia","Nepal","Netherlands","New Zealand","Nicaragua","Niger",
+      "Nigeria","North Macedonia","Norway","Oman","Pakistan","Palestine","Panama","Paraguay",
+      "Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda",
+      "Saudi Arabia","Senegal","Serbia","Sierra Leone","Singapore","Slovakia","Slovenia",
+      "Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan",
+      "Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Togo",
+      "Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Uganda","Ukraine",
+      "United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan",
+      "Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+    ];
+  </script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+  <script>
+    // ---- Init Firebase ----
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const db = firebase.database();
+    const songsRef = db.ref('songs');
+    const ipsRef   = db.ref('ips');
+
+    // ---- Populate country select ----
+    const countrySelect = document.getElementById('country');
+    COUNTRIES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    // ---- Utility: extract YouTube video ID ----
+    function extractVideoId(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('?')[0];
+        if (u.hostname.includes('youtube.com')) {
+          if (u.searchParams.get('v')) return u.searchParams.get('v');
+          const m = u.pathname.match(/\/embed\/([^/?]+)/);
+          if (m) return m[1];
+        }
+      } catch {}
+      return null;
+    }
+
+    // ---- YouTube validation + metadata fetch ----
+    let ytDebounce = null;
+    let currentVideoData = null;
+
+    const ytInput    = document.getElementById('ytLink');
+    const ytSpinner  = document.getElementById('ytSpinner');
+    const ytStatus   = document.getElementById('ytStatusIcon');
+    const ytError    = document.getElementById('ytError');
+    const previewCard = document.getElementById('previewCard');
+
+    async function fetchYouTubeData(videoId) {
+      const url = `https://www.googleapis.com/youtube/v3/videos?id=${videoId}&part=snippet,topicDetails&key=${YT_API_KEY}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.items && data.items.length > 0) {
+        const snippet = data.items[0].snippet;
+        const categoryId = snippet.categoryId;
+
+        if (categoryId !== "10") {
+          // not a music video
+          ytError.textContent = "Please submit a music video only.";
+          ytError.classList.add('visible');
+        return null;
+        }
+
+      return snippet;
+      }
+
+    }
+
+    function showPreview(snippet, videoId) {
+      document.getElementById('previewTitle').textContent = snippet.title;
+      document.getElementById('previewChannel').textContent = snippet.channelTitle;
+
+      const thumbWrap = document.getElementById('previewThumb');
+      const thumbUrl = snippet.thumbnails?.medium?.url || snippet.thumbnails?.default?.url;
+      if (thumbUrl) {
+        thumbWrap.innerHTML = `<img src="${thumbUrl}" alt="Thumbnail" loading="lazy">`;
+      } else {
+        thumbWrap.innerHTML = '♪';
+      }
+
+      previewCard.classList.add('visible');
+      currentVideoData = { videoId, title: snippet.title, channel: snippet.channelTitle, thumbUrl };
+      updateSubmitButton();
+    }
+
+    function clearPreview() {
+      previewCard.classList.remove('visible');
+      currentVideoData = null;
+      updateSubmitButton();
+    }
+
+    ytInput.addEventListener('input', () => {
+      clearTimeout(ytDebounce);
+      const val = ytInput.value.trim();
+      const videoId = extractVideoId(val);
+
+      ytStatus.textContent = '';
+      clearPreview();
+      ytError.classList.remove('visible');
+
+      if (!val) return;
+
+      if (!videoId) {
+        ytError.classList.add('visible');
+        ytInput.className = 'invalid';
+        return;
+      }
+
+      ytSpinner.classList.add('active');
+      ytInput.className = '';
+
+      ytDebounce = setTimeout(async () => {
+        try {
+          const snippet = await fetchYouTubeData(videoId);
+          ytSpinner.classList.remove('active');
+          if (snippet) {
+            ytStatus.textContent = '✓';
+            ytStatus.style.color = 'var(--green)';
+            ytInput.className = 'valid';
+            showPreview(snippet, videoId);
+          } else {
+            ytStatus.textContent = '✕';
+            ytStatus.style.color = 'var(--red)';
+            ytInput.className = 'invalid';
+            ytError.textContent = 'Video not found or unavailable.';
+            ytError.classList.add('visible');
+          }
+        } catch {
+          ytSpinner.classList.remove('active');
+          ytStatus.textContent = '✕';
+          ytStatus.style.color = 'var(--red)';
+          ytError.textContent = 'Could not connect to YouTube. Check your API key.';
+          ytError.classList.add('visible');
+        }
+      }, 700);
+    });
+
+    // ---- Enable/disable submit ----
+    function updateSubmitButton() {
+      const btn = document.getElementById('submitBtn');
+      const hasVideo = !!currentVideoData;
+      const hasName  = document.getElementById('name').value.trim().length > 0;
+      const hasCountry = document.getElementById('country').value !== '';
+      btn.disabled = !(hasVideo && hasName && hasCountry);
+    }
+
+    document.getElementById('name').addEventListener('input', updateSubmitButton);
+    document.getElementById('country').addEventListener('change', updateSubmitButton);
+
+    // ---- Steps visual update ----
+    function setStep(n) {
+      [1,2,3].forEach(i => {
+        const s = document.getElementById('step'+i);
+        s.classList.remove('active','done');
+        if (i < n) s.classList.add('done');
+        if (i === n) s.classList.add('active');
+      });
+    }
+
+    document.getElementById('name').addEventListener('focus', () => setStep(2));
+    document.getElementById('country').addEventListener('focus', () => setStep(2));
+
+    // ---- Get user IP ----
+    async function getUserIP() {
+      try {
+        const r = await fetch('https://api.ipify.org?format=json');
+        const d = await r.json();
+        return d.ip;
+      } catch {
+        return 'unknown-' + Math.random().toString(36).slice(2,8);
+      }
+    }
+
+    // ---- Check if already submitted ----
+    async function checkAlreadySubmitted(ip) {
+      const safeKey = ip.replace(/\./g, '_').replace(/:/g, '-');
+      const snap = await ipsRef.child(safeKey).get();
+      return snap.exists();
+    }
+
+    // ---- Load stats ----
+    function loadStats() {
+      songsRef.on('value', (snap) => {
+        const data = snap.val() || {};
+        const entries = Object.values(data);
+        document.getElementById('totalSongs').textContent = entries.length;
+
+        const countries = new Set(entries.map(e => e.country).filter(Boolean));
+        document.getElementById('totalCountries').textContent = countries.size;
+
+        if (entries.length > 0) {
+          const latest = entries[entries.length - 1];
+          const name = latest.title || '—';
+          document.getElementById('latestSong').textContent =
+            name.length > 18 ? name.slice(0,18)+'…' : name;
+        }
+      });
+    }
+
+    // ---- Page init ----
+    let userIP = null;
+
+    async function init() {
+      loadStats();
+      userIP = await getUserIP();
+      const already = await checkAlreadySubmitted(userIP);
+      if (already) {
+        document.getElementById('alreadySubmitted').classList.add('visible');
+        document.getElementById('submitBtn').disabled = true;
+      }
+    }
+
+    init();
+
+    // ---- Form submission ----
+    document.getElementById('submitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentVideoData) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="yt-spinner active" style="display:block;border-top-color:#0a0a0f"></div> Submitting…';
+
+      const name    = document.getElementById('name').value.trim();
+      const country = document.getElementById('country').value;
+      const note    = document.getElementById('note').value.trim();
+      const safeKey = userIP.replace(/\./g, '_').replace(/:/g, '-');
+
+      try {
+        // Save song entry
+        await songsRef.push({
+          videoId:   currentVideoData.videoId,
+          title:     currentVideoData.title,
+          channel:   currentVideoData.channel,
+          thumbUrl:  currentVideoData.thumbUrl || '',
+          submitter: name,
+          country:   country,
+          note:      note,
+          timestamp: Date.now()
+        });
+
+        // Save IP to block re-submission
+        await ipsRef.child(safeKey).set({ timestamp: Date.now() });
+
+        // Show success
+        setStep(3);
+        document.getElementById('submitForm').style.display = 'none';
+        document.getElementById('successSongName').textContent = currentVideoData.title;
+        document.getElementById('successState').classList.add('visible');
+
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Add to playlist`;
+        alert('Something went wrong. Please try again.');
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+</html>
